@@ -39,6 +39,15 @@
 
 ### Fixed
 
+- `mkem` keys its AES-128-GCM wrap with the first 16 bytes of the KEM shared
+  secret again, as 0.3.0 does. `main` had moved it to an HKDF-SHA256
+  derivation ([#47](https://github.com/privacybydesign/ibe/pull/47)), which
+  was never released. The two cannot open each other's ciphertexts, and
+  PostGuard's `pg-core` stores one such ciphertext per recipient in every
+  container, so releasing it would have made every existing container
+  unreadable. `tests/mkem_wire.rs` now holds `mkem` to a ciphertext made by
+  0.3.0, in both directions. A derivation with domain separation can come
+  back as a separate scheme next to this one.
 - Replaced the deprecated `wasm32-wasi` target with `wasm32-wasip1` in CI.
 - README reference `src/pke` → `src/ibe`
   ([#20](https://github.com/encryption4all/ibe/pull/20)).
