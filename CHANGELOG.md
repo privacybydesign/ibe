@@ -24,6 +24,13 @@
 
 ### Changed
 
+- Moved to `pg-curve` 0.3, `group` 0.14 and `rand` 0.10 (`rand_core` 0.10),
+  which unblocks the `rand` upgrade in PostGuard
+  ([#53](https://github.com/privacybydesign/ibe/issues/53)).
+  **Breaking:** the RNG bound on `setup`, `extract_usk`, `encaps` and
+  `multi_encaps` is `rand` 0.10's `Rng + CryptoRng`, which a `rand` 0.8 RNG
+  does not implement. Keys and ciphertexts are unchanged: with the same RNG
+  stream this version and 0.3.0 produce the same bytes for CGWKV.
 - Bumped `criterion` dev-dependency to 0.8
   ([#26](https://github.com/encryption4all/ibe/pull/26)).
 - Replaced the unmaintained `paste` dev-dependency with `pastey`

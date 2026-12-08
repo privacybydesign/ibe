@@ -537,7 +537,7 @@ mod tests {
     // subgroup must be rejected by the checked `from_bytes` deserialization.
     #[test]
     fn from_bytes_rejects_non_subgroup_point() {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let (pk, _sk) = CGWKV::setup(&mut rng);
         let mut bytes = pk.to_bytes();
         bytes[..G1_BYTES].copy_from_slice(&NON_SUBGROUP_G1_COMPRESSED);
@@ -548,7 +548,7 @@ mod tests {
     #[test]
     fn secret_types_zeroize() {
         use zeroize::Zeroize;
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let id = <CGWKV as IBKEM>::Id::derive_str("alice@example.com");
         let (pk, mut sk) = CGWKV::setup(&mut rng);
         let mut usk = CGWKV::extract_usk(Some(&pk), &sk, &id, &mut rng);

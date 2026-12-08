@@ -99,7 +99,7 @@ fn what_this_version_encapsulates_is_keyed_as_0_3_0_keys_it() {
     use aes_gcm::Aes128Gcm;
     use ibe::Derive;
 
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     let (pk, sk) = CGWKV::setup(&mut rng);
     let ids = [
         <CGWKV as IBKEM>::Id::derive_str("alice@example.com"),

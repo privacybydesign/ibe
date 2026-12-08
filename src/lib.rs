@@ -21,7 +21,7 @@
 //! use ibe::kem::kiltz_vahlis_one::*;
 //!
 //! const ID: &'static str = "email:w.geraedts@sarif.nl";
-//! let mut rng = rand::thread_rng();
+//! let mut rng = rand::rng();
 //!
 //! // Derive an identity (specific to this scheme).
 //! let kid = <KV1 as IBKEM>::Id::derive_str(ID);
@@ -60,7 +60,7 @@
 //! use ibe::Derive;
 //! use zeroize::Zeroize;
 //!
-//! let mut rng = rand::thread_rng();
+//! let mut rng = rand::rng();
 //! let id = <CGWKV as IBKEM>::Id::derive_str("alice@example.com");
 //! let (pk, mut sk) = CGWKV::setup(&mut rng);
 //! let mut usk = CGWKV::extract_usk(Some(&pk), &sk, &id, &mut rng);

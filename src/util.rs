@@ -1,7 +1,7 @@
 use crate::{Compress, Derive};
 use group::{ff::Field, Group, UncompressedEncoding};
 use pg_curve::{G1Projective, G2Projective, Gt, Scalar};
-use rand::{CryptoRng, RngCore};
+use rand::{CryptoRng, Rng};
 use subtle::CtOption;
 use tiny_keccak::Hasher;
 
@@ -34,22 +34,22 @@ pub(crate) const NON_SUBGROUP_G1_COMPRESSED: [u8; G1_BYTES] = [
 ];
 
 #[inline(always)]
-pub fn rand_scalar<R: RngCore + CryptoRng>(rng: &mut R) -> Scalar {
+pub fn rand_scalar<R: Rng + CryptoRng>(rng: &mut R) -> Scalar {
     Scalar::random(rng)
 }
 
 #[inline(always)]
-pub fn rand_g1<R: RngCore + CryptoRng>(rng: &mut R) -> G1Projective {
+pub fn rand_g1<R: Rng + CryptoRng>(rng: &mut R) -> G1Projective {
     G1Projective::random(rng)
 }
 
 #[inline(always)]
-pub fn rand_g2<R: RngCore + CryptoRng>(rng: &mut R) -> G2Projective {
+pub fn rand_g2<R: Rng + CryptoRng>(rng: &mut R) -> G2Projective {
     G2Projective::random(rng)
 }
 
 #[inline(always)]
-pub fn rand_gt<R: RngCore + CryptoRng>(rng: &mut R) -> Gt {
+pub fn rand_gt<R: Rng + CryptoRng>(rng: &mut R) -> Gt {
     Gt::random(rng)
 }
 

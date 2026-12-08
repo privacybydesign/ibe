@@ -511,7 +511,7 @@ mod tests {
         use group::Group;
         use zeroize::Zeroize;
 
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let mut ss = SharedSecret(Gt::random(&mut rng));
         let before = ss;
 

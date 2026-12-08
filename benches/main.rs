@@ -10,7 +10,7 @@ macro_rules! bench_kem {
                 use ibe::kem::$scheme::*;
                 use ibe::{kem::IBKEM, Derive};
 
-                let mut rng = rand::thread_rng();
+                let mut rng = rand::rng();
 
                 let id = "email:w.geraedts@sarif.nl".as_bytes();
                 let kid = <$struct as IBKEM>::Id::derive(id);
@@ -23,14 +23,14 @@ macro_rules! bench_kem {
                 criterion.bench_function(
                     &format!("kem_{} setup", stringify!($scheme)).to_string(),
                     |b| {
-                        let mut rng = rand::thread_rng();
+                        let mut rng = rand::rng();
                         b.iter(|| $struct::setup(&mut rng))
                     },
                 );
                 criterion.bench_function(
                     &format!("kem_{} extract", stringify!($scheme)).to_string(),
                     move |b| {
-                        let mut rng = rand::thread_rng();
+                        let mut rng = rand::rng();
                         b.iter(|| {
                             $struct::extract_usk(
                                 black_box(Some(&pk)),
@@ -44,7 +44,7 @@ macro_rules! bench_kem {
                 criterion.bench_function(
                     &format!("kem_{} encaps", stringify!($scheme)).to_string(),
                     move |b| {
-                        let mut rng = rand::thread_rng();
+                        let mut rng = rand::rng();
                         b.iter(|| $struct::encaps(black_box(&pk), black_box(&kid), &mut rng))
                     },
                 );
@@ -69,7 +69,7 @@ macro_rules! bench_multi_kem {
                 use ibe::kem::mkem::{Ciphertext, MultiRecipient};
                 use ibe::{kem::IBKEM, Derive};
 
-                let mut rng = rand::thread_rng();
+                let mut rng = rand::rng();
 
                 let id = "email:w.geraedts@sarif.nl".as_bytes();
                 let kid = <$struct as IBKEM>::Id::derive(id);
@@ -80,7 +80,7 @@ macro_rules! bench_multi_kem {
                 criterion.bench_function(
                     &format!("kem_{} multi-encaps x10", stringify!($scheme)).to_string(),
                     move |b| {
-                        let mut rng = rand::thread_rng();
+                        let mut rng = rand::rng();
                         b.iter(|| {
                             let (iter, _) = $struct::multi_encaps(
                                 black_box(&pk),
@@ -103,9 +103,9 @@ macro_rules! bench_ibe {
                 use group::Group;
                 use ibe::ibe::$scheme::*;
                 use ibe::{ibe::IBE, Derive};
-                use rand::RngCore;
+                use rand::Rng as _;
 
-                let mut rng = rand::thread_rng();
+                let mut rng = rand::rng();
 
                 let id = "email:w.geraedts@sarif.nl".as_bytes();
                 let kid = <$struct as IBE>::Id::derive(id);
@@ -129,14 +129,14 @@ macro_rules! bench_ibe {
                 criterion.bench_function(
                     &format!("ibe_{} setup", stringify!($scheme)).to_string(),
                     |b| {
-                        let mut rng = rand::thread_rng();
+                        let mut rng = rand::rng();
                         b.iter(|| $struct::setup(&mut rng))
                     },
                 );
                 criterion.bench_function(
                     &format!("ibe_{} extract", stringify!($scheme)).to_string(),
                     move |b| {
-                        let mut rng = rand::thread_rng();
+                        let mut rng = rand::rng();
                         b.iter(|| {
                             $struct::extract_usk(
                                 black_box(Some(&pk)),
