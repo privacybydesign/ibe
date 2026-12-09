@@ -408,7 +408,7 @@ mod tests {
     fn realistic_identities_do_not_collide_in_entangle() {
         use crate::Derive;
 
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let (pk, _sk) = Waters::setup(&mut rng);
 
         let id_a = Identity::derive_str("user17@example.com");

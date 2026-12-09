@@ -13,7 +13,7 @@ macro_rules! test_kem {
         }
 
         fn perform_default() -> DefaultSubResults {
-            let mut rng = rand::thread_rng();
+            let mut rng = rand::rng();
             let kid = <$name as IBKEM>::Id::derive_str(ID1);
             let (pk, sk) = $name::setup(&mut rng);
             let usk = $name::extract_usk(Some(&pk), &sk, &kid, &mut rng);
@@ -64,7 +64,7 @@ macro_rules! test_multi_kem {
         fn eq_multi_encaps_decaps() {
             use crate::kem::mkem::{Ciphertext, MultiRecipient};
 
-            let mut rng = rand::thread_rng();
+            let mut rng = rand::rng();
 
             let id1 = "email:w.geraedts@sarif.nl";
             let id2 = "email:l.botros@cs.ru.nl";
@@ -115,9 +115,9 @@ macro_rules! test_ibe {
 
         fn perform_default() -> DefaultSubResults {
             use group::Group;
-            use rand::RngCore;
+            use rand::Rng as _;
 
-            let mut rng = rand::thread_rng();
+            let mut rng = rand::rng();
 
             let kid = <$name as IBE>::Id::derive(ID);
 

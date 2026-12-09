@@ -372,7 +372,7 @@ mod tests {
     // subgroup must be rejected by the checked `from_bytes` deserialization.
     #[test]
     fn from_bytes_rejects_non_subgroup_point() {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let (pk, _sk) = KV1::setup(&mut rng);
         let mut bytes = pk.to_bytes();
         // Layout: g (G2, 96 bytes) precedes hzero (first G1 component).
@@ -386,7 +386,7 @@ mod tests {
     // user secret key extracted for one would decrypt ciphertexts for the other.
     #[test]
     fn realistic_identities_do_not_collide_in_hash_to_curve() {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let (pk, _sk) = KV1::setup(&mut rng);
 
         let id_a = Identity::derive_str("user12@example.com");
@@ -408,7 +408,7 @@ mod tests {
     // now sample it as a uniformly random G1 element.
     #[test]
     fn setup_hzero_is_not_the_identity_point() {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let (pk, _sk) = KV1::setup(&mut rng);
 
         assert_ne!(

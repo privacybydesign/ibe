@@ -12,7 +12,7 @@
 //! use ibe::kem::cgw_kv::CGWKV;
 //! use ibe::Derive;
 //!
-//! let mut rng = rand::thread_rng();
+//! let mut rng = rand::rng();
 //!
 //! let ids = ["email:w.geraedts@sarif.nl", "email:l.botros@cs.ru.nl"];
 //! let derived: Vec<<CGWKV as IBKEM>::Id> = ids.iter().map(|id| <CGWKV as IBKEM>::Id::derive_str(id)).collect();
@@ -37,7 +37,7 @@
 
 use crate::kem::{Compress, Error, SharedSecret, IBKEM, SS_BYTES};
 use core::slice::Iter;
-use rand::{CryptoRng, Rng};
+use rand::{CryptoRng, Rng, RngExt};
 use subtle::CtOption;
 
 use aes_gcm::aead::{Nonce, Tag};
@@ -111,7 +111,7 @@ where
         let (ct_asymm, kek) = <K as IBKEM>::encaps(self.pk, id, self.rng);
 
         let aead = derive_aead(&kek);
-        let nonce_bytes = self.rng.gen::<[u8; NONCE_SIZE]>();
+        let nonce_bytes = self.rng.random::<[u8; NONCE_SIZE]>();
         let nonce = Nonce::<Aes128Gcm>::from_slice(&nonce_bytes);
 
         let mut shared_key = self.ss.0;
